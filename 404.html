@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 — Afrofuzion</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#100E18" />
+  <!-- Self-contained: a 404 can be served from any path, so styles are inline. -->
+  <style>
+    :root { --obsidian:#100e18; --aurum:#dca63c; --ember:#ce3b2b; --paper:#ece6da; --concrete:#8d897f; }
+    * { box-sizing:border-box; margin:0; }
+    html,body { height:100%; }
+    body {
+      background:var(--obsidian); color:var(--paper);
+      font-family:"Space Mono", ui-monospace, monospace;
+      display:grid; place-items:center; text-align:center; padding:2rem;
+      background-image:repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0, rgba(0,0,0,.05) 1px, transparent 1px, transparent 3px);
+    }
+    .code { font-size:clamp(4rem,20vw,9rem); line-height:1; color:transparent; -webkit-text-stroke:2px var(--aurum); letter-spacing:.05em; }
+    h1 { font-family:"Space Mono", monospace; text-transform:uppercase; letter-spacing:.16em; font-size:.9rem; color:var(--aurum); margin:1.5rem 0 .5rem; font-weight:400; }
+    p { color:var(--concrete); font-size:.85rem; letter-spacing:.04em; max-width:40ch; margin:0 auto 2rem; }
+    a { display:inline-flex; gap:.6rem; align-items:center; text-transform:uppercase; letter-spacing:.12em; font-size:.8rem; color:var(--paper); text-decoration:none; border:1px solid var(--aurum); padding:.85rem 1.4rem; }
+    a:hover { background:#97926d; color:var(--obsidian); }
+    a:focus-visible { outline:2px solid var(--aurum); outline-offset:3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="code">404</div>
+    <h1>Kein Signal / No signal</h1>
+    <p>Diese Seite gibt es nicht. Zurück zu den drei Türen.</p>
+    <a href="/">→ Startseite</a>
+  </main>
+</body>
+</html>

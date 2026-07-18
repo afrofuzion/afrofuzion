@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# /partner, /impressum, /datenschutz carry a noindex meta tag (unlisted).
+# Add a Sitemap line once the absolute domain is known:
+# Sitemap: https://EXAMPLE-DOMAIN/sitemap.xml
