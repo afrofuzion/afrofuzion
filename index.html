@@ -47,6 +47,27 @@
     <section class="hero section--flush">
       <div class="container">
         <h1 class="wordmark">Afrofuzion</h1>
+
+        <!-- Culture claim + Kippschalter: animates between the two slogans. -->
+        <div class="hero-claim reveal">
+          <h2 class="hero-claim__text">
+            <span class="hero-claim__lead">We unite</span>
+            <span class="culture-swap">
+              <span class="culture-swap__opt" data-culture="uk" aria-hidden="false">UK</span>
+              <span class="culture-swap__opt" data-culture="ac" aria-hidden="true">Afro-Caribbean</span>
+            </span>
+            <span class="hero-claim__lead">culture</span>
+          </h2>
+          <div class="culture-switch-wrap">
+            <button type="button" class="culture-switch__end" data-culture="uk" data-active="true">UK</button>
+            <button type="button" class="culture-switch" role="switch" aria-checked="false" aria-label="Slogan umschalten zwischen UK und Afro-Caribbean Kultur">
+              <span class="culture-switch__track"><span class="culture-switch__knob"></span></span>
+            </button>
+            <button type="button" class="culture-switch__end" data-culture="ac" data-active="false">Afro-Caribbean</button>
+          </div>
+          <span class="visually-hidden" aria-live="polite" data-culture-live>We unite UK culture</span>
+        </div>
+
         <p class="hero__tagline">bass with purpose</p>
         <p class="hero__place mono">
           <span data-only="de">Mannheim · seit 2024</span>

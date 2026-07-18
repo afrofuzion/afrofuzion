@@ -135,6 +135,44 @@
     });
   }
 
+  /* --------------------------------------------------- CULTURE KIPPSCHALTER */
+  /* Hero toggle that swaps the slogan between "We unite UK culture" and
+     "We unite Afro-Caribbean culture". Animation lives in CSS (and is disabled
+     under prefers-reduced-motion via the global rule). */
+  var cultureClaim = doc.querySelector(".hero-claim");
+  if (cultureClaim) {
+    var swBtn = cultureClaim.querySelector(".culture-switch");
+    var swOpts = cultureClaim.querySelectorAll(".culture-swap__opt");
+    var swEnds = cultureClaim.querySelectorAll(".culture-switch__end");
+    var swLive = cultureClaim.querySelector("[data-culture-live]");
+
+    var setCulture = function (culture) {
+      var isAC = culture === "ac";
+      if (swBtn) swBtn.setAttribute("aria-checked", String(isAC));
+      swOpts.forEach(function (o) {
+        o.setAttribute("aria-hidden", String(o.getAttribute("data-culture") !== culture));
+      });
+      swEnds.forEach(function (e) {
+        e.setAttribute("data-active", String(e.getAttribute("data-culture") === culture));
+      });
+      if (swLive) {
+        swLive.textContent = "We unite " + (isAC ? "Afro-Caribbean" : "UK") + " culture";
+      }
+    };
+
+    if (swBtn) {
+      swBtn.addEventListener("click", function () {
+        setCulture(swBtn.getAttribute("aria-checked") === "true" ? "uk" : "ac");
+      });
+    }
+    swEnds.forEach(function (e) {
+      e.addEventListener("click", function () {
+        setCulture(e.getAttribute("data-culture"));
+      });
+    });
+    setCulture("uk"); // default: UK on the left
+  }
+
   /* ------------------------------------------------------- SCROLL REVEAL */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var reveals = doc.querySelectorAll(".reveal");
