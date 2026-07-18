@@ -1,0 +1,47 @@
+name: Deploy to GitHub Pages
+
+# Static site — no build step. Uploads the repo root as-is and deploys it to
+# GitHub Pages. `enablement: true` turns Pages on automatically on the first
+# run, so no manual Settings → Pages toggle is needed.
+
+on:
+  push:
+    branches:
+      - claude/afrofuzion-html-page-7ngw1t # current default branch
+      - main # future-proof: deploys too if you adopt/merge to main
+  workflow_dispatch: # allows a manual "Run workflow" trigger
+
+# Least-privilege permissions required by the Pages deploy actions.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; let a newer push supersede an in-flight run.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "." # entire site lives at the repo root
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
