@@ -15,21 +15,36 @@ framework, no build step** — deploys straight to GitHub Pages.
 | `/presents/`   | `presents/index.html`    | Promoter profile |
 | `/booking/`    | `booking/index.html`     | Artist profile / EPK — **DE + EN** |
 | `/upcoming/`   | `upcoming/index.html`    | Pipeline — projects with three exits each |
+| `/shop/`       | `shop/index.html`        | Tickets (external ticket shop) + merch placeholders |
 | `/partner/`    | `partner/index.html`     | Media kit — **unlisted** (noindex, not in nav) |
 | `/impressum/`  | `impressum/index.html`   | Legal (DE) |
 | `/datenschutz/`| `datenschutz/index.html` | Privacy (DE) |
 | —              | `404.html`               | Not-found page |
 
-Navigation is the four parallel entries **Movement · Presents · Booking ·
-Upcoming** plus a DE/EN toggle. `/partner` stays out of the nav by design
-(§5.1) and is reached via the four “Nebensatz” entry points.
+Navigation is the parallel entries **Movement · Presents · Booking ·
+Upcoming · Shop** plus a **culture/theme** toggle and a DE/EN toggle.
+`/partner` stays out of the nav by design (§5.1) and is reached via the four
+“Nebensatz” entry points.
+
+## Two themes (culture toggle)
+
+The **Kippschalter** (UK ⇄ Afro-Caribbean), present in the nav on every page and
+full-size in the hero, switches the **whole colour theme**. It is driven by
+`data-culture` on `<html>`, set before first paint by a tiny inline `<head>`
+script (no flash) and persisted in `localStorage`. Both palettes are derived
+from the event-flyer artwork:
+
+- **UK / cold** (default) — deep indigo `#140E31`, magenta `#DD438E`, green
+  `#79C261`, white text. Pool / blacklight energy.
+- **Afro-Caribbean / warm** — deep green `#1C3F2A`, yellow `#FECA49`, orange
+  `#F26724`, cream text. Summer-rave energy.
 
 ## Design system (§3)
 
-- **Colours:** obsidian `#100E18`, ember `#CE3B2B` (a single hit per viewport,
-  never a surface), aurum `#DCA63C` (type + hairlines only, never a fill),
-  bruise `#9A828C`, concrete `#8D897F`, surplus `#97926D`. A warm `--paper`
-  reading tone is added only to meet the contrast floor (§6.3).
+- **Colours:** theme-driven via CSS custom properties — the same variable names
+  are re-valued per `data-culture` (see above), so every component re-themes
+  automatically. Accent (magenta/yellow) is used for type + hairlines + active
+  states; the “hit” (green/orange) is the loud secondary; neutrals are surfaces.
 - **Type:** Tanker (display/wordmark, local), Archivo (body), Space Mono
   (labels/meta). All self-hosted — no Google Fonts requests (GDPR).
 - **Layout:** radius 0, 1px aurum hairlines, visible brutalist grid,

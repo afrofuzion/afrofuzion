@@ -81,23 +81,24 @@
 
 /* --------------------------------------------------------------- 2. TOKENS */
 :root {
-  /* Colours — Section 3.1. Exact hex from the spec sheet. */
-  --obsidian: #100e18; /* Base. Cool blue-black. All large surfaces.        */
-  --ember: #ce3b2b;    /* The only loud tone. A hit, never a surface.       */
-  --aurum: #dca63c;    /* Gold. ONLY type and hairlines. Never a fill.      */
-  --bruise: #9a828c;   /* Pale mauve. Surfaces, cards.                      */
-  --concrete: #8d897f; /* Warm concrete grey. Surfaces, secondary text.    */
-  --surplus: #97926d;  /* Pale khaki. Surfaces, accent edges.              */
+  /* Colour tokens are theme-driven — set by [data-culture] on <html>.
+     Two versions of the site derived from the flyer palette:
+       · UK / cold  (default)      — deep indigo, magenta + green (pool / blacklight)
+       · Afro-Caribbean / warm     — deep green,  yellow  + orange (summer rave)
+     The variable NAMES are kept from the original spec so every component
+     re-themes automatically; only the values below change per culture.
 
-  /* Legibility tones derived from the washed-warm family. --paper is the
-     reading colour on obsidian; body copy on pale cards uses --obsidian.
-     Added only to satisfy the non-negotiable contrast floor (§6.3). */
-  --paper: #ece6da;
-  --paper-dim: #b8b2a4;
-
-  /* Hairline: 1px aurum at ~35% (§3.3). */
-  --hairline: rgba(220, 166, 60, 0.35);
-  --hairline-soft: rgba(220, 166, 60, 0.18);
+     Default = UK / cold. */
+  --obsidian: #140e31; /* base background — deep indigo               */
+  --ember: #79c261;    /* secondary "hit" — lime green                */
+  --aurum: #dd438e;    /* accent — magenta (type, hairlines, active)  */
+  --bruise: #27214e;   /* raised surface / cards                      */
+  --concrete: #9c97c0; /* secondary text — muted lavender             */
+  --surplus: #dd438e;  /* accent fill (dark text sits on it)          */
+  --paper: #ffffff;    /* primary text                               */
+  --paper-dim: #b7b2d6;
+  --hairline: rgba(221, 67, 142, 0.35);
+  --hairline-soft: rgba(255, 255, 255, 0.14);
 
   --maxw: 1200px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -109,6 +110,32 @@
   --ff-display: "Tanker", "Archivo", system-ui, sans-serif;
   --ff-body: "Archivo", system-ui, -apple-system, sans-serif;
   --ff-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* ===== THEME · Afro-Caribbean / warm (top palette row) ================== */
+:root[data-culture="ac"] {
+  --obsidian: #1c3f2a; /* base background — deep green   */
+  --ember: #f26724;    /* secondary "hit" — orange       */
+  --aurum: #feca49;    /* accent — warm yellow           */
+  --bruise: #31513a;   /* raised surface / cards         */
+  --concrete: #adb79b; /* secondary text — warm sage     */
+  --surplus: #feca49;  /* accent fill                    */
+  --paper: #fbf3df;    /* primary text — cream           */
+  --paper-dim: #cabfa0;
+  --hairline: rgba(254, 202, 73, 0.36);
+  --hairline-soft: rgba(255, 247, 230, 0.16);
+}
+
+/* Smooth "wash" when the culture/theme is toggled. Colour props only, so
+   element-specific hover transitions keep their own timing. Disabled under
+   reduced-motion by the global rule further down. */
+@media (prefers-reduced-motion: no-preference) {
+  *,
+  *::before,
+  *::after {
+    transition: background-color 0.45s var(--ease, ease),
+      border-color 0.45s var(--ease, ease), color 0.45s var(--ease, ease);
+  }
 }
 
 /* ---------------------------------------------------------------- 3. RESET */
@@ -404,7 +431,37 @@ b {
 }
 .langtoggle button[aria-pressed="true"] {
   color: var(--obsidian);
-  background: var(--surplus); /* neutral surface fill — never aurum */
+  background: var(--surplus);
+}
+
+/* Nav toggles wrapper (culture + language) */
+.nav__toggles {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+/* Compact culture/theme switch in the nav (full-size version lives in the hero) */
+.culture-switch-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.culture-switch-nav .culture-switch__end {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  padding-bottom: 1px;
+  border-bottom-width: 2px;
+}
+.culture-switch-nav .culture-switch__track {
+  width: 42px;
+  height: 20px;
+}
+.culture-switch-nav .culture-switch__knob {
+  width: 16px;
+  height: 16px;
+}
+.culture-switch-nav .culture-switch[aria-checked="true"] .culture-switch__knob {
+  transform: translateX(22px);
 }
 
 /* Mobile nav toggle */
@@ -446,7 +503,7 @@ b {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 992px) {
   .nav__burger {
     display: inline-flex;
     order: 3;
@@ -475,8 +532,15 @@ b {
     border-bottom: 1px solid var(--hairline-soft);
     font-size: 0.95rem;
   }
-  .nav__menu .langtoggle {
-    margin-top: 1rem;
+  .nav__toggles {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .culture-switch-nav {
+    gap: 0.75rem;
   }
 }
 
@@ -921,6 +985,95 @@ b {
   font-size: 0.72rem;
   color: var(--concrete);
   letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------- SHOP / PRODUCTS */
+/* Prominent ticket callout */
+.ticket-cta {
+  border: 1px solid var(--aurum);
+  border-left: 3px solid var(--ember);
+  background: color-mix(in srgb, var(--aurum) 8%, var(--obsidian));
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.ticket-cta__text {
+  max-width: 40ch;
+}
+.ticket-cta__text h2 {
+  color: var(--aurum);
+  margin-bottom: 0.6rem;
+}
+.ticket-cta__text p {
+  color: var(--paper);
+}
+
+.product-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--hairline-soft);
+  border: 1px solid var(--hairline);
+}
+@media (min-width: 560px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 860px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.product {
+  background: var(--obsidian);
+  display: flex;
+  flex-direction: column;
+}
+.product .media {
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.product__body {
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+.product__label {
+  font-family: var(--ff-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: var(--aurum);
+}
+.product__name {
+  font-family: var(--ff-display);
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem);
+  line-height: 1.02;
+  color: var(--paper);
+}
+.product__desc {
+  color: var(--concrete);
+  font-size: 0.92rem;
+}
+.product__foot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.product__price {
+  font-family: var(--ff-mono);
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  font-size: 0.9rem;
 }
 
 /* --------------------------------------------------- 14. PROJECT CARD */

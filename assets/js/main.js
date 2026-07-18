@@ -135,43 +135,57 @@
     });
   }
 
-  /* --------------------------------------------------- CULTURE KIPPSCHALTER */
-  /* Hero toggle that swaps the slogan between "We unite UK culture" and
-     "We unite Afro-Caribbean culture". Animation lives in CSS (and is disabled
-     under prefers-reduced-motion via the global rule). */
-  var cultureClaim = doc.querySelector(".hero-claim");
-  if (cultureClaim) {
-    var swBtn = cultureClaim.querySelector(".culture-switch");
-    var swOpts = cultureClaim.querySelectorAll(".culture-swap__opt");
-    var swEnds = cultureClaim.querySelectorAll(".culture-switch__end");
-    var swLive = cultureClaim.querySelector("[data-culture-live]");
+  /* ------------------------------------------- CULTURE / THEME KIPPSCHALTER */
+  /* Global toggle: switches the whole colour theme between UK (cold) and
+     Afro-Caribbean (warm), on EVERY page. On the homepage it also swaps the
+     hero slogan. State persists in localStorage; an inline <head> script sets
+     data-culture before first paint to avoid a flash. All switches (nav + hero)
+     stay in sync. Animation is CSS-only and honours prefers-reduced-motion. */
+  var CULTURE_KEY = "afro-culture";
+  var THEME_COLOR = { uk: "#140E31", ac: "#1C3F2A" };
 
-    var setCulture = function (culture) {
-      var isAC = culture === "ac";
-      if (swBtn) swBtn.setAttribute("aria-checked", String(isAC));
-      swOpts.forEach(function (o) {
-        o.setAttribute("aria-hidden", String(o.getAttribute("data-culture") !== culture));
-      });
-      swEnds.forEach(function (e) {
-        e.setAttribute("data-active", String(e.getAttribute("data-culture") === culture));
-      });
-      if (swLive) {
-        swLive.textContent = "We unite " + (isAC ? "Afro-Caribbean" : "UK") + " culture";
-      }
-    };
+  function applyCulture(culture) {
+    if (culture !== "ac") culture = "uk";
+    var isAC = culture === "ac";
+    root.setAttribute("data-culture", culture);
 
-    if (swBtn) {
-      swBtn.addEventListener("click", function () {
-        setCulture(swBtn.getAttribute("aria-checked") === "true" ? "uk" : "ac");
-      });
-    }
-    swEnds.forEach(function (e) {
-      e.addEventListener("click", function () {
-        setCulture(e.getAttribute("data-culture"));
-      });
+    doc.querySelectorAll(".culture-switch").forEach(function (b) {
+      b.setAttribute("aria-checked", String(isAC));
     });
-    setCulture("uk"); // default: UK on the left
+    doc.querySelectorAll(".culture-switch__end").forEach(function (e) {
+      e.setAttribute("data-active", String(e.getAttribute("data-culture") === culture));
+    });
+    // Hero slogan swap (homepage only).
+    doc.querySelectorAll(".culture-swap__opt").forEach(function (o) {
+      o.setAttribute("aria-hidden", String(o.getAttribute("data-culture") !== culture));
+    });
+    var live = doc.querySelector("[data-culture-live]");
+    if (live) live.textContent = "We unite " + (isAC ? "Afro-Caribbean" : "UK") + " culture";
+
+    var tc = doc.querySelector('meta[name="theme-color"]');
+    if (tc) tc.setAttribute("content", THEME_COLOR[culture]);
+
+    try {
+      localStorage.setItem(CULTURE_KEY, culture);
+    } catch (e) {}
   }
+
+  var storedCulture;
+  try {
+    storedCulture = localStorage.getItem(CULTURE_KEY);
+  } catch (e) {}
+  applyCulture(storedCulture || root.getAttribute("data-culture") || "uk");
+
+  // Click any switch to flip; click an end label to pick that side.
+  doc.addEventListener("click", function (e) {
+    var sw = e.target.closest(".culture-switch");
+    if (sw) {
+      applyCulture(root.getAttribute("data-culture") === "ac" ? "uk" : "ac");
+      return;
+    }
+    var end = e.target.closest(".culture-switch__end");
+    if (end) applyCulture(end.getAttribute("data-culture"));
+  });
 
   /* ------------------------------------------------------- SCROLL REVEAL */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

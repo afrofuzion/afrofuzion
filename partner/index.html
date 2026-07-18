@@ -6,7 +6,8 @@
   <title>Partner &amp; Sponsoring — Afrofuzion · Mediakit</title>
   <meta name="description" content="Afrofuzion Mediakit — Sponsoring & Werbepartner. Fünf laufende Spendenprojekte machen die Kooperation CSR-fähig. Formate, Slots und Case auf Anfrage." />
   <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#100E18" />
+  <meta name="theme-color" content="#140E31" />
+  <script>try{var c=localStorage.getItem('afro-culture');document.documentElement.setAttribute('data-culture',c==='ac'?'ac':'uk');}catch(e){document.documentElement.setAttribute('data-culture','uk');}</script>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="../assets/fonts/Tanker-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/css/style.css" />
@@ -34,9 +35,19 @@
         <a class="nav__link" href="../presents/">Presents</a>
         <a class="nav__link" href="../booking/">Booking</a>
         <a class="nav__link" href="../upcoming/">Upcoming</a>
-        <div class="langtoggle" role="group" aria-label="Sprache / Language">
-          <button type="button" data-lang="de" aria-pressed="true">DE</button>
-          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <a class="nav__link" href="../shop/">Shop</a>
+        <div class="nav__toggles">
+          <div class="culture-switch-nav" role="group" aria-label="Kultur / Theme umschalten">
+            <button type="button" class="culture-switch__end" data-culture="uk">UK</button>
+            <button type="button" class="culture-switch" role="switch" aria-checked="false" aria-label="Theme umschalten zwischen UK und Afro-Caribbean">
+              <span class="culture-switch__track"><span class="culture-switch__knob"></span></span>
+            </button>
+            <button type="button" class="culture-switch__end" data-culture="ac">Afro</button>
+          </div>
+          <div class="langtoggle" role="group" aria-label="Sprache / Language">
+            <button type="button" data-lang="de" aria-pressed="true">DE</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
         </div>
       </nav>
     </div>
