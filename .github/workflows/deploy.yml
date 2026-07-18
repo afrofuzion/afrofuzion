@@ -1,8 +1,12 @@
 name: Deploy to GitHub Pages
 
 # Static site — no build step. Uploads the repo root as-is and deploys it to
-# GitHub Pages. `enablement: true` turns Pages on automatically on the first
-# run, so no manual Settings → Pages toggle is needed.
+# GitHub Pages.
+#
+# ONE-TIME SETUP (required): Repo → Settings → Pages → "Build and deployment"
+# → Source: **GitHub Actions**. The built-in workflow token cannot enable Pages
+# by itself, so this switch must be flipped once by hand. After that, every push
+# to the default branch deploys automatically.
 
 on:
   push:
@@ -34,8 +38,6 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
